@@ -1,0 +1,21 @@
+@font-face {
+  font-family: VT323;
+  src: url("./VT323-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --desktop-font: VT323, "Courier New", monospace;
+  --desktop: #008080;
+  --surface: #c0c0c0;
+  --navy: #000080;
+  --ink: #000;
+  --muted: #353535;
+  --line: #767676;
+  --sage: #dfdfdf;
+  --green: #008000;
+  --raised: inset -1px -1px #0a0a0a, inset 1px 1px #fff,
+    inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --sunken: inset -1px -1px #fff, inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}

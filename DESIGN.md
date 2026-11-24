@@ -10,3 +10,7 @@ Remove the decorative table and fixed-duration footer captions. Keep focus/break
 
 ## GitHub Pages delivery
 Keep the same visual identity and layout. Static asset links and invites must work beneath `/sam-study-room/`. A tiny preflight can show a script-free paused page before opening a live room. Private owner controls use the Supabase server; no backend credentials or deployment mechanics appear in the main room experience.
+
+## Trader Samz desktop theme
+
+Give the study room the retro desktop style of the Trader Samz website. Use VT323 throughout, a teal desktop, silver panels, navy title strips, black text, and raised buttons with recessed fields. Keep the shared clock prominent beside the schedule and stack the panels on narrow screens. Retain the wooden table, the colored seat LEDs, and the existing book mark for imagery. Use static bevels and subtle control-state changes, honoring reduced motion. The paused page uses the same desktop palette and typography.
