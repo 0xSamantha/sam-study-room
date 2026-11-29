@@ -10,6 +10,7 @@ if(settings.SUPABASE_URL&&settings.SUPABASE_PUBLISHABLE_KEY){
 try{await readFile('public/config.js');}catch{await writeFile('public/config.js','globalThis.STUDY_CONFIG = {};\n');}
 await build({entryPoints:['src/app.js'],bundle:true,format:'esm',minify:true,outfile:'public/app.js'});
 await mkdir('docs',{recursive:true});
-for(const name of ['index.html','boot.js','app.js','config.js','desktop.css','VT323-Regular.ttf','VT323-OFL.txt','style.css','paused.css','paused.html'])await cp(`public/${name}`,`docs/${name}`);
+for(const name of ['index.html','boot.js','app.js','config.js','desktop.css','VT323-Regular.ttf','VT323-OFL.txt','style.css','paused.css','paused.html','ambient.js'])await cp(`public/${name}`,`docs/${name}`);
+await cp('public/assets','docs/assets',{recursive:true});
 await writeFile('docs/.nojekyll','');
 console.log('Built GitHub Pages site in docs/. Only the public Supabase URL and publishable key are included.');

@@ -1,6 +1,9 @@
 body {
   margin: 0;
-  background: var(--desktop);
+  /* The poster frame of the ASCII wallpaper: this page has no script, so it
+     never carries the clip — the still is the whole effect. */
+  background: url("./assets/ambient-poster.jpg") center / cover no-repeat,
+    var(--desktop);
   color: var(--ink);
   font: 20px/1.4 var(--desktop-font);
 }
@@ -17,9 +20,11 @@ h1 {
   margin: 0;
   padding: 4px 10px;
   background: var(--navy);
-  color: white;
+  border-bottom: 2px solid var(--magenta);
+  color: #a8ffc6;
   font-size: 32px;
   font-weight: normal;
+  text-shadow: 0 0 12px rgba(47, 224, 122, 0.35);
 }
 
 main > p:first-child {

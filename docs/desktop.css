@@ -4,18 +4,23 @@
   font-display: swap;
 }
 
+/* Phosphor console theme. Palette only: every token name is kept so the
+   layout stylesheet stays untouched. See DESIGN.md → "The console theme". */
 :root {
   --desktop-font: VT323, "Courier New", monospace;
-  --desktop: #008080;
-  --surface: #c0c0c0;
-  --navy: #000080;
-  --ink: #000;
-  --muted: #353535;
-  --line: #767676;
-  --sage: #dfdfdf;
-  --green: #008000;
-  --raised: inset -1px -1px #0a0a0a, inset 1px 1px #fff,
-    inset -2px -2px #808080, inset 2px 2px #dfdfdf;
-  --sunken: inset -1px -1px #fff, inset 1px 1px #808080,
-    inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  --desktop: #05080a;
+  --surface: #0a1713;
+  --navy: #0d1a14;
+  --ink: #8cffae;
+  --muted: #6ba585;
+  --line: #1b3b2b;
+  --sage: #06100c;
+  --green: #2fe07a;
+  --amber: #ffb454;
+  --magenta: #ff2d92;
+  --cyan: #5ce1e6;
+  --raised: inset -1px -1px #01070a, inset 1px 1px #2f6b4b,
+    inset -2px -2px #06110d, inset 2px 2px #16382a;
+  --sunken: inset -1px -1px #2f6b4b, inset 1px 1px #01070a,
+    inset -2px -2px #16382a, inset 2px 2px #06110d;
 }
