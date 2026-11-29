@@ -181,6 +181,13 @@ h1 { text-transform: uppercase; letter-spacing: 0.05em; }
   box-shadow: var(--raised), 0 0 26px rgba(0, 0, 0, 0.55);
   color: var(--ink);
 }
+/* Glass instead of solid: the room reads through the panels, while the
+   near-black keeps body text well above 7:1. Fields, title strips and the
+   masthead stay opaque so no input text ever sits on artwork. */
+.entry, .focus-card, .schedule-card, .chat-card, .table-layout,
+.video-card, dialog, .banner, #notice:not(:empty) {
+  background-color: rgba(9, 21, 17, 0.88);
+}
 .card-top, .schedule-card > .section-title, .chat-card > .section-title,
 .video-card > .section-title, .dialog-head {
   background: var(--navy);
@@ -299,28 +306,45 @@ progress {
 
 footer { border-color: var(--line); color: var(--muted); }
 
-/* --- ambient ASCII wallpaper ---------------------------------------
-   The devault clips are the room's window: pure black with one dithered
-   subject, drifting. Kept faint on purpose so the clock stays the
-   brightest thing on screen, and masked so glyphs never reach the text
-   columns. ambient.js only adds the <video> when motion is welcome; the
-   poster below is what everyone else sees, so the wall is never blank. */
+/* --- the room's wall ------------------------------------------------
+   Sam's console-room artwork is the wall itself; the devault ASCII still
+   (and, when motion is welcome, the clip) is composited over it with
+   `screen`, so its pure black drops out and only the dithered subject
+   glows on the room. A near-black veil and the radial mask keep the wall
+   below the copy and fade it before the text columns. ambient.js only
+   adds the <video> when motion is welcome; the still below is what
+   everyone else sees, so the wall is never blank. */
 .ambient {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #05080a url("./assets/ambient-poster.jpg") center / cover no-repeat;
-  opacity: 0.3;
-  -webkit-mask-image: radial-gradient(ellipse 130% 95% at 50% 46%, #000 26%, rgba(0, 0, 0, 0.62) 68%, transparent 100%);
-  mask-image: radial-gradient(ellipse 130% 95% at 50% 46%, #000 26%, rgba(0, 0, 0, 0.62) 68%, transparent 100%);
+  background-color: #05080a;
+  background-image:
+    linear-gradient(rgba(5, 8, 10, 0.45), rgba(5, 8, 10, 0.45)),
+    url("./assets/ambient-poster.jpg"),
+    url("./assets/console-wall.jpg");
+  background-position: center, center, center;
+  background-size: cover, cover, cover;
+  background-repeat: no-repeat;
+  background-blend-mode: normal, screen, normal;
+  opacity: 0.62;
+  -webkit-mask-image: radial-gradient(ellipse 125% 105% at 50% 42%, #000 32%, rgba(0, 0, 0, 0.72) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 125% 105% at 50% 42%, #000 32%, rgba(0, 0, 0, 0.72) 74%, transparent 100%);
 }
-.ambient.ambient-portrait { background-image: url("./assets/ambient-poster-bloom.jpg"); }
+.ambient.ambient-portrait {
+  background-image:
+    linear-gradient(rgba(5, 8, 10, 0.45), rgba(5, 8, 10, 0.45)),
+    url("./assets/ambient-poster-bloom.jpg"),
+    url("./assets/console-wall.jpg");
+}
 .ambient video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  mix-blend-mode: screen;
+  opacity: 0.8;
 }
 
 /* The main icon, per the styling note: the dither mark rides the masthead. */
@@ -344,5 +368,49 @@ button:focus-visible, input:focus-visible, select:focus-visible,
 textarea:focus-visible, a:focus-visible, .brand:focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 3px;
+}
+
+/* ============================================================
+   COMPACT FRAME — the room gets the screen.
+   The chrome above the content is a strip, not a card: a 60px masthead,
+   a one-line intro, and a single join row instead of the old padded
+   entry block. Nothing below it moves or changes order.
+   ============================================================ */
+
+header { height: 60px; padding: 0 24px; }
+.brand { font-size: 22px; }
+main { padding: 10px 24px 0; }
+
+.intro { margin-bottom: 10px; column-gap: 16px; row-gap: 4px; }
+.intro h1 { font-size: clamp(26px, 3.6vw, 34px); margin: 0; }
+.intro p:last-child { font-size: 14px; }
+.private { padding: 4px 12px; font-size: 13px; }
+
+/* One row: eyebrow, name field, button. The eyebrow is the only copy, so
+   the field keeps an sr-only label and every control stays on one line. */
+.entry { align-items: center; gap: 16px; padding: 7px 14px; margin-bottom: 12px; }
+.entry .eyebrow { margin: 0; white-space: nowrap; }
+.join-strip { display: flex; flex: 1; gap: 8px; min-width: 0; }
+.join-strip input { flex: 1; min-width: 0; padding: 8px 11px; }
+.join-strip .primary { padding: 8px 16px; white-space: nowrap; }
+.join-strip .primary span { margin-left: 10px; }
+
+.workspace { gap: 14px; }
+.members-section { margin-top: 22px; }
+
+@media (max-width: 760px) {
+  header { height: 54px; padding: 0 16px; }
+  main { padding: 8px 14px 0; }
+  .intro { margin-bottom: 8px; }
+  .intro h1 { font-size: 27px; }
+  /* The field and button already say what this is; the eyebrow is the
+     first thing to go when the screen is a phone. */
+  .entry { padding: 7px 10px; gap: 10px; }
+  .entry .eyebrow { display: none; }
+  .join-strip { gap: 6px; }
+  .join-strip .primary { padding: 8px 12px; }
+  .join-strip .primary span { margin-left: 6px; }
+  .workspace { gap: 12px; }
+  .members-section { margin-top: 16px; }
 }
 

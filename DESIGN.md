@@ -55,11 +55,14 @@ same mark replaces the old `▤` glyph in the masthead at 26px with
 
 **The wall.** The devault clips are the window in the room: a single dithered
 subject on pure black, drifting. They sit in a fixed `.ambient` layer at `z-index:
--1`, masked by a soft radial so glyphs never reach the text columns, 30% opacity,
+-1`, masked by a soft radial so glyphs never reach the text columns, 62% opacity,
 `pointer-events: none`, and behind the scanline and frame overlays. Landscape
-screens get the goldfish tiles, portrait screens the lilac bloom. Panels stay
-opaque and `.members-section` stays transparent, so the wall reads in the open
-field and around the table without touching a single contrast ratio.
+screens get the goldfish tiles, portrait screens the lilac bloom; both are
+composited with `screen` over Sam's console-room wall, so their pure black drops
+out and only the dithered subject glows on the room. Panels are 88% glass and
+`.members-section` stays transparent, so the wall reads in the open field and
+around the table without touching a single contrast ratio. Recessed fields, title
+strips and the masthead stay opaque so no input text ever sits on artwork.
 
 `ambient.js` owns the behaviour, and it is deliberately conservative:
 
@@ -80,4 +83,29 @@ production. `.inspo` is a symlink into `~/Downloads` and is gitignored: nothing 
 be referenced from it directly, which is why the clips were re-encoded
 (1280px landscape / 720px portrait, 15fps, CRF 32, no audio) into `public/assets/`
 instead of linking the 3–7MB originals.
+
+## The compact frame
+
+The room is the point, so the chrome above it is a strip, not a card. The masthead
+is 60px, the intro is one line, and joining is a single row — eyebrow, name field,
+button — about 48px tall, roughly half the old padded entry block. Everything
+below it keeps its structure and order; only the space in front of the room
+shrinks. On phones the eyebrow drops entirely and the field and button stay on one
+line, so the wall starts near the top of the screen and the join button can no
+longer overflow the viewport.
+
+Sam's console-room artwork (`console-wall.jpg`, the first image in the styling
+note) is the wall the whole room sits in. It is drawn behind the devault still and
+clip, which are composited with `screen`, so their pure black drops out and only
+the dithered subject glows on the room. A 45% near-black veil and the radial mask
+keep the wall below the copy: it fades before the text columns and never carries a
+contrast ratio on its own. Panels are 88% glass rather than solid, so the room
+reads around the clock, the table and the cards while body text stays above 7:1.
+
+`console-wall.jpg` is kept at the note's original 474×627, so it is deliberately
+soft when it fills a desktop: it reads as depth behind the scanlines, not as a
+photograph that competes with the clock. It ships through the same explicit build
+path as the clips and `scripts/smoke.mjs` asserts it, so it cannot 404 in
+production.
+
 
